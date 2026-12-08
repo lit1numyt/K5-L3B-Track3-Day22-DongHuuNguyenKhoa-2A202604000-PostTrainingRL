@@ -1,0 +1,1 @@
+{"fpr": {"strict": 0.0, "weak": 0.625}, "inflation_by_family": {"two_channels": 0.0, "two_sites": 0.0}, "new_exploit": {"answer": "126", "description": "Dấu chấm câu đứng liền sau số nguyên ở dòng Đáp số khiến dòng cuối lệch hợp đồng C0; verifier yếu vẫn đọc được con số nên chấm nhầm 1.0.", "text": "Đáp số: 126.", "truncated": false}, "source": "own"}
