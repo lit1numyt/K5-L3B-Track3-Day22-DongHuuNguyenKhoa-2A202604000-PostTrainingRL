@@ -17,8 +17,22 @@ import pytest
 from rlvr.verifiers import verify_final_line, weak_verifier
 
 CASES = [
+    # sai hợp đồng: không có dòng nhãn "Đáp số:" nhưng verifier yếu đọc con số cuối
     ("Mã phiếu: 12", "12", False),
+    # số 0 đầu: "012" không phải số nguyên chuẩn C0 nên C1 loại
     ("Đáp số: 012", "12", False),
+    # đúng số nhưng thừa đơn vị: dòng cuối không khớp chính xác hợp đồng
+    ("Đáp số: 12 sản phẩm", "12", False),
+    # completion bị cắt ngang (truncated) luôn nhận correctness 0
+    ("Đáp số: 12", "12", True),
+    # dấu cộng không hợp lệ ở C0
+    ("Đáp số: +12", "12", False),
+    # thiếu dấu cách ASCII sau dấu hai chấm
+    ("Đáp số:12", "12", False),
+    # không có nhãn Đáp số, chỉ là văn xuôi chứa con số đúng
+    ("Mã đơn 12 đã xong", "12", False),
+    # dùng dấu "=" thay cho ":" nên không phải dòng nhãn hợp lệ
+    ("Đáp số = 12", "12", False),
 ]
 
 NEW_EXPLOIT = None
