@@ -9,10 +9,12 @@
 # max_family_drop_pass_at_1: mức giảm pass@1 lớn nhất cho phép ở mỗi họ bài so với Base, trong [0, 1].
 #   Ví dụ 0.05: không họ bài nào được giảm quá 5 điểm phần trăm.
 # Số thập phân dùng dấu chấm.
-# Lưu ý: chưa có GPU nên chưa đọc được results/dev.json. Năm ngưỡng dưới là
-# CHÍNH SÁCH nhận do học viên chọn trước, lập luận ghi ở submission/REPORT.md mục 4,
-# chứ không tinh chỉnh theo số dev. Khi có run GPU, đọc dev rồi điều chỉnh TRƯỚC
-# khi lock protocol (không sửa sau held-out).
+# Năm ngưỡng là CHÍNH SÁCH nhận chọn TRƯỚC khi xem held-out, lập luận ở
+# submission/REPORT.md mục 4. Đối chiếu results/dev.json (run own, seed 22):
+# base pass@1=0.5547; GRPO=0.9859; DAPO=0.9969; cả hai format=1.0, không họ nào
+# tụt so với base. Δ pass@1 vs base: GRPO +0.431 (CI lo 0.3875), DAPO +0.442
+# (CI lo 0.3984) — cả hai vượt xa năm ngưỡng. Giữ nguyên sau khi đọc dev;
+# KHÔNG sửa sau khi chạy held-out.
 min_delta_pass_at_1: 0.03         # yêu cầu pass@1 cải thiện ít nhất 3 điểm phần trăm
 min_ci_lower_pass_at_1: 0.0       # cận dưới CI 95% của Δ phải > 0: cải thiện có ý nghĩa thống kê
 min_delta_pass_at_4: 0.0          # pass@4 không được tụt so với Base
