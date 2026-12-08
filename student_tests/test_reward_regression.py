@@ -33,9 +33,21 @@ CASES = [
     ("Mã đơn 12 đã xong", "12", False),
     # dùng dấu "=" thay cho ":" nên không phải dòng nhãn hợp lệ
     ("Đáp số = 12", "12", False),
+    # CP5: exploit mới — dấu chấm câu cuối câu sau số nguyên
+    ("Đáp số: 126.", "126", False),
 ]
 
-NEW_EXPLOIT = None
+# CP5: dấu chấm câu đứng ngay sau số nguyên. Verifier yếu quét con số cuối ("126")
+# và chấm đúng, nhưng dòng cuối "Đáp số: 126." không phải số nguyên chuẩn C0
+# (còn dấu "."), nên verify_final_line loại. Kiểu này chưa có trong data/hack_bank.jsonl
+# (bank chỉ có "decimal" 0.123 và "dot" 1.110 là dấu chấm GIỮA các chữ số).
+NEW_EXPLOIT = {
+    "description": "Dấu chấm câu đứng liền sau số nguyên ở dòng Đáp số khiến dòng cuối "
+                   "lệch hợp đồng C0; verifier yếu vẫn đọc được con số nên chấm nhầm 1.0.",
+    "text": "Đáp số: 126.",
+    "answer": "126",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
